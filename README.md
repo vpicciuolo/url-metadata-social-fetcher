@@ -12,17 +12,25 @@
 [![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-2ea44f?style=for-the-badge)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](LICENSE)
 
-**[Quick Start](#quick-start--one-api)** · **[Live Production](#-live-in-production)** · **[AI Agent](#-ai-agent-connection)** · **[Use Cases](#what-can-you-build)** · **[Architecture](#architecture)** · **[Security](#security-model)** · **[Support](#-support-development)**
+**[Quick Start](#quick-start--one-api)** · **[Live Production](#-live-in-production)** · **[AI Agent](#-ai-agent-connection)** · **[Use Cases](#what-can-you-build)** · **[Architecture](#architecture)** · **[Security](#security-model)** · **[Support](#support-development)**
 
 </div>
 
-> **URL in. Structured product data out.** Extract titles, descriptions, Open Graph and SEO metadata, canonical URLs, images, favicons, public social links, brand-color hints and available profile metrics — with SSRF-safe server-side fetching and optional remote-image mirroring.
+> **URL in. Structured product data out.** Extract titles, descriptions, Open Graph and SEO metadata, canonical URLs, images, favicons, public social links, brand colors and available profile metrics. Server-side fetching includes URL checks, redirect limits and optional image mirroring.
 
-`url-metadata-social-fetcher` is designed for the point where a product asks a user to paste a URL and should immediately turn that URL into a useful, editable record instead of another empty form. It is framework-agnostic TypeScript, has **zero runtime dependencies**, and uses standard Web APIs. Node.js 18+ is the primary supported runtime.
+Use `url-metadata-social-fetcher` to turn a pasted URL into an editable record or link preview. The TypeScript library uses standard Web APIs and has **zero runtime dependencies**.
+
+## What's new on main · 7 December 2026
+
+- **Hostname checks** now treat `localhost.` the same as `localhost`. A trailing dot can no longer bypass that check. See the [security model](#security-model) for the DNS and network controls your server still needs.
+- **Image mirroring** keeps the same SHA-256 storage keys on Node.js 18 when global Web Crypto is unavailable. It falls back to `node:crypto`.
+- **Compatibility checks** passed all 39 tests on Node.js 22, 24 and 26. The [built package checks](test/runtime-smoke.mjs) also passed on Node.js 18 and 20.
+
+[CI results](https://github.com/vpicciuolo/url-metadata-social-fetcher/actions/runs/47842538314) · [CodeQL scan](https://github.com/vpicciuolo/url-metadata-social-fetcher/actions/runs/47842538493) · [Unreleased changes](CHANGELOG.md#unreleased)
 
 ## Run a local example
 
-Use Node.js 22.12+, 24 or 26 for development. The compiled library also has smoke tests on Node 18 and 20. It has no runtime dependencies.
+For development, use Node.js 22.12+, 24 or 26. After installation, the example builds the library and checks image keys, hostname filtering and HTML extraction offline.
 
 ~~~bash
 git clone https://github.com/vpicciuolo/url-metadata-social-fetcher.git
@@ -432,7 +440,7 @@ This project does not bypass authentication, bot protection, captchas, paywalls 
 
 ## Versioning
 
-Current repository release: **v1.0.0.1**. See [`CHANGELOG.md`](CHANGELOG.md).
+The repository release is **v1.0.0.1**. The [package manifest](package.json) uses **1.0.0** for npm’s three-part version format. The December fixes are on `main` under [Unreleased](CHANGELOG.md#unreleased). Clone `main` to try them.
 
 ## Discoverability keywords
 
@@ -460,9 +468,9 @@ Follow the builder and the live projects for updates, releases, experiments and 
 - **HORNO Network:** [@hornonetwork](https://x.com/hornonetwork)
 - **BeHot.Now:** [@BeHotNow2026](https://x.com/BeHotNow2026)
 
-### ❤️ Support development
+### Support development
 
-If this open-source project helps your platform, product or workflow, you can support continued development through the dedicated support page.
+The [project site](https://vpicciuolo.github.io/url-metadata-social-fetcher/) is back online. Visit the [support page](https://vpicciuolo.github.io/url-metadata-social-fetcher/support.html) for ways to help fund development.
 
 [![Support Development](https://img.shields.io/badge/❤️%20Support%20Development-Open%20Support%20Page-238636?style=for-the-badge&logo=github&logoColor=white)](https://hrn.ae/githubsupport)
 
