@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+Support older Node runtimes without global Web Crypto, normalize trailing dots during host checks and exercise the built package on five Node versions. Update the test toolchain and GitHub Actions.
+
+
 ## [1.0.0.1] — 2026-08-31
 
 ### Public release

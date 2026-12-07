@@ -20,6 +20,35 @@
 
 `url-metadata-social-fetcher` is designed for the point where a product asks a user to paste a URL and should immediately turn that URL into a useful, editable record instead of another empty form. It is framework-agnostic TypeScript, has **zero runtime dependencies**, and uses standard Web APIs. Node.js 18+ is the primary supported runtime.
 
+## Run a local example
+
+Use Node.js 22.12+, 24 or 26 for development. The compiled library also has smoke tests on Node 18 and 20. It has no runtime dependencies.
+
+~~~bash
+git clone https://github.com/vpicciuolo/url-metadata-social-fetcher.git
+cd url-metadata-social-fetcher
+npm ci
+npm run build
+node test/runtime-smoke.mjs
+~~~
+
+## Installation
+
+From the checkout, run this offline example after building.
+
+~~~js
+import { extractMetadata } from './dist/index.js';
+
+const page = extractMetadata('<title>Example</title>', 'https://example.com/');
+console.log(page.title); // Example
+~~~
+
+Use the built module directly or run `npm pack` to create a local installation archive. Run `npm test` for the development suite. See the [versioning notes](#versioning) for the distinction between the repository and package version.
+
+For untrusted URLs, enforce DNS and network egress restrictions in your deployment. The built-in URL guard checks hostnames and literal addresses. It cannot control how a DNS name resolves at connection time.
+
+---
+
 ### Why builders use it
 
 | Input | What you can create |
@@ -285,24 +314,6 @@ See [`docs/BEHOT-LIVE.md`](docs/BEHOT-LIVE.md).
 - website-to-JSON utilities
 
 See the expanded matrix in [`docs/USE-CASES.md`](docs/USE-CASES.md).
-
-## Installation
-
-```bash
-git clone https://github.com/vpicciuolo/url-metadata-social-fetcher.git
-cd url-metadata-social-fetcher
-npm install
-npm test
-npm run build
-```
-
-Once published to npm:
-
-```bash
-npm install url-metadata-social-fetcher
-```
-
-> Repository release: **v1.0.0.1**. npm requires three-part SemVer, so `package.json.version` is `1.0.0` while `VERSION`, `RELEASE_VERSION` and the changelog retain `1.0.0.1`.
 
 ## Core API examples
 
